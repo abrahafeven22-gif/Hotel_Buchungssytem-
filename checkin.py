@@ -1,5 +1,7 @@
-from datetime import time
+from datetime import datetime, time
 from statistiken import text_zu_datum
+from speicherung import buchungen_laden, buchungen_speichern
+from suche import suche_nach_nummer
 
 CHECKIN_AB = time(15, 0)  # Check-in ab 15:00 Uhr
 CHECKOUT_BIS = time(11, 0)  # Check-out bis 11:00 Uhr
@@ -32,3 +34,35 @@ def auschecken(buchung,uhrzeit):
     buchung["status"] = "abgeschlossen"
     print(f"Buchung {buchung['nummer']} ist jetzt abgeschlossen.")
     return True
+
+
+def checkin_checkout():
+    while True:
+        print("\n=== Check-in / Check-out ===")
+        print("1. Gast einchecken")
+        print("2. Gast auschecken")
+        print("0. Zurück")
+        wahl = input("Auswahl: ")
+        if wahl == "0":
+            break
+        if wahl != "1" and wahl != "2":
+            print("Ungültige Auswahl. Bitte 0, 1 oder 2 wählen.")
+            continue
+        buchungen = buchungen_laden()
+        nummer = input("Buchungsnummer: ")
+        buchung = suche_nach_nummer(buchungen, nummer)
+        if buchung is None:
+            print("Keine Buchung gefunden.")
+            continue
+        jetzt = datetime.now()
+        if wahl == "1":
+            erfolgreich = einchecken(buchung, jetzt.date(), jetzt.time())
+        else:
+            erfolgreich = auschecken(buchung, jetzt.time())
+        if erfolgreich:
+            buchungen_speichern(buchungen)
+            print("Der neue Status wurde gespeichert.")
+
+
+if __name__ == "__main__":
+    checkin_checkout()
