@@ -1,4 +1,7 @@
-from booking import enter_booking, check_availability, cancel_booking, change_booking, show_booking_cost, search_booking
+from booking import enter_booking, check_availability, cancel_booking, change_booking, show_booking_cost, search_booking, zusatzleistungen_buchen
+from statistiken import hotel_statistiken
+from checkin import checkin_checkout
+
 
 def main():
     while True:
@@ -10,7 +13,7 @@ def main():
         print("6. Hotelstatistiken anzeigen")
         print("7. Check-in / Check-out")
         print("8. Buchungen suchen")
-        print ("0. Programm beenden")
+        print("0. Programm beenden")
         auswahl = input("Bitte wähle eine Zahl von 0 bis 8: ")
         if auswahl == "1":
             print("Du hast Buchung erfassen ausgewählt.")
@@ -36,18 +39,19 @@ def main():
             else:
                 print("Ungültige Auswahl.")
 
+        elif auswahl == "5":
+            zusatzleistungen_buchen()
+        elif auswahl == "6":
+            hotel_statistiken()
+        elif auswahl == "7":
+            checkin_checkout()
+        elif auswahl == "8":
+            search_booking()
         elif auswahl == "0":
             print("Hotelbuchungssystem beendet.")
             break
-        elif auswahl == "8":
-            search_booking()
-        elif auswahl in ["5", "6", "7"]:
-            print("Diese Funktion ist noch nicht verfügbar.")
-
         else:
             print("Ungültige Auswahl. Bitte erneut versuchen.")
 
 
 main()
-
- 
