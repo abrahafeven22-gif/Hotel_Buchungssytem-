@@ -1,11 +1,15 @@
 from datetime import datetime, time
 from statistiken import text_zu_datum
 from speicherung import buchungen_laden, buchungen_speichern
-from suche import suche_nach_nummer
 
 CHECKIN_AB = time(15, 0)  # Check-in ab 15:00 Uhr
 CHECKOUT_BIS = time(11, 0)  # Check-out bis 11:00 Uhr
 
+def suche_nach_nummer(buchungen, nummer):
+    for buchung in buchungen:
+        if buchung["nummer"] == nummer.strip().upper():
+            return buchung
+    return None
 
 def einchecken(buchung, datum, uhrzeit):
     if buchung["status"] != "reserviert":
