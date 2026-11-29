@@ -547,3 +547,29 @@ def cancel_booking():
                     print("Bitte J oder N eingeben.")
 
     print("Keine Buchung gefunden.")
+
+
+def zusatzleistungen_buchen():
+    print("\n--- Zusatzleistungen auswählen ---")
+
+    buchungsnummer = input("Buchungsnummer eingeben: ").strip().upper()
+    buchungen = buchungen_laden()
+
+    for buchung in buchungen:
+        if buchung["nummer"] == buchungsnummer:
+            if buchung["status"] != "reserviert":
+                print("Zusatzleistungen können nur bei reservierten Buchungen gewählt werden.")
+                return
+
+            zusatzleistungen_aendern(buchung)
+            zusatzkosten = calculate_additional_costs(buchung)
+            buchung["gesamtpreis"] = calculate_booking_cost(
+                buchung["zimmer"],
+                buchung["naechte"],
+                zusatzkosten
+            )
+            buchungen_speichern(buchungen)
+            print("Die Zusatzleistungen wurden gespeichert!")
+            return
+
+    print("Keine Buchung gefunden.")
