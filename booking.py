@@ -1,7 +1,7 @@
 from datetime import datetime
 from zimmer import zimmer, zimmer_ist_frei
 from speicherung import buchung_speichern, buchungen_laden, buchungen_speichern
-
+from buchung_aendern import personen_aendern, zusatzleistungen_aendern
 
 def calculate_number_nights():
     while True:
@@ -341,9 +341,11 @@ def change_booking():
             print("2. Aufenthaltszeitraum")
             print("3. Zimmer")
             print("4. Zahlungsart")
+            print("5. Personenzahl")
+            print("6. Zusatzleistungen")
             print("0. Zurück")
 
-            auswahl = input("Bitte wählen Sie 0 bis 4: ")
+            auswahl = input("Bitte wählen Sie 0 bis 6: ")
 
             if auswahl == "1":
                 vorname = input("Neuer Vorname: ").strip()
@@ -388,12 +390,9 @@ def change_booking():
                     zusatzkosten
                 )
 
-
-                
-                
                 buchungen_speichern(buchungen)
                 print("Der Aufenthaltszeitraum wurde erfolgreich geändert!")
-                
+
             elif auswahl == "3":
                 check_in = buchung["check_in"]
                 check_out = buchung["check_out"]
@@ -412,7 +411,8 @@ def change_booking():
 
                 for nummer in freie_zimmer:
                     print(f"Zimmer {nummer}: {zimmer[nummer]['zimmerart']} - {zimmer[nummer]['betten']}")
-                    neue_zimmer = []
+
+                neue_zimmer = []
                 kapazitaet = 0
 
                 while kapazitaet < buchung["personen"]:
@@ -449,13 +449,38 @@ def change_booking():
                 buchungen_speichern(buchungen)
 
                 print("Die Zimmer wurden erfolgreich geändert!")
+
+            elif auswahl == "5":
+                erwachsene = eingabe_personen("Neue Anzahl Erwachsene: ", 1)
+                kinder = eingabe_personen("Neue Anzahl Kinder: ", 0)
+                if not personen_aendern(buchung, erwachsene, kinder):
+                    return
+                zusatzkosten = calculate_additional_costs(buchung)
+                buchung["gesamtpreis"] = calculate_booking_cost(
+                    buchung["zimmer"],
+                    buchung["naechte"],
+                    zusatzkosten
+                )
+                buchungen_speichern(buchungen)
+                print("Die Personenzahl wurde erfolgreich geändert!")
+
+            elif auswahl == "6":
+                zusatzleistungen_aendern(buchung)
+                zusatzkosten = calculate_additional_costs(buchung)
+                buchung["gesamtpreis"] = calculate_booking_cost(
+                    buchung["zimmer"],
+                    buchung["naechte"],
+                    zusatzkosten
+                )
+                buchungen_speichern(buchungen)
+                print("Die Zusatzleistungen wurden erfolgreich geändert!")
+
             else:
                 print("Ungültige Auswahl.")
 
             return
 
     print("Keine Buchung gefunden.")
-
 
 def search_booking():
     print("\n--- Buchungen suchen ---")
