@@ -1,0 +1,305 @@
+[
+    {
+        "nummer": "B0001",
+        "vorname": "Michael",
+        "nachname": "Müller",
+        "gast_name": "Michael Müller",
+        "erwachsene": 2,
+        "kinder": 0,
+        "personen": 2,
+        "naechte": 4,
+        "check_in": "15.12.2026",
+        "check_out": "19.12.2026",
+        "zimmer": [
+            400
+        ],
+        "zahlungsart": null,
+        "verpflegung": "keine",
+        "parkplatz": false,
+        "gesamtpreis": 913.44,
+        "status": "reserviert"
+    },
+    {
+        "nummer": "B0002",
+        "vorname": "Laura",
+        "nachname": "Meier",
+        "gast_name": "Laura Meier",
+        "erwachsene": 2,
+        "kinder": 0,
+        "personen": 2,
+        "naechte": 2,
+        "check_in": "20.12.2026",
+        "check_out": "22.12.2026",
+        "zimmer": [
+            200
+        ],
+        "zahlungsart": null,
+        "verpflegung": "keine",
+        "parkplatz": false,
+        "gesamtpreis": 324.3,
+        "status": "storniert"
+    },
+    {
+        "nummer": "B0003",
+        "vorname": "Sara",
+        "nachname": "Keller",
+        "gast_name": "Sara Keller",
+        "erwachsene": 2,
+        "kinder": 0,
+        "personen": 2,
+        "naechte": 3,
+        "check_in": "23.12.2026",
+        "check_out": "26.12.2026",
+        "zimmer": [
+            200
+        ],
+        "zahlungsart": "TWINT",
+        "verpflegung": "keine",
+        "parkplatz": false,
+        "gesamtpreis": 486.45,
+        "status": "storniert"
+    },
+    {
+        "nummer": "B0004",
+        "vorname": "Max",
+        "nachname": "Muster",
+        "gast_name": "Max Muster",
+        "erwachsene": 2,
+        "kinder": 0,
+        "personen": 2,
+        "naechte": 3,
+        "check_in": "28.12.2026",
+        "check_out": "31.12.2026",
+        "zimmer": [
+            401
+        ],
+        "zahlungsart": "karte",
+        "verpflegung": "halbpension",
+        "parkplatz": false,
+        "gesamtpreis": 912.09,
+        "status": "storniert"
+    },
+    {
+        "nummer": "B0005",
+        "vorname": "Feven",
+        "nachname": "Abraha",
+        "gast_name": "Feven Abraha",
+        "erwachsene": 2,
+        "kinder": 0,
+        "personen": 2,
+        "naechte": 3,
+        "check_in": "28.12.2026",
+        "check_out": "31.12.2026",
+        "zimmer": [
+            200
+        ],
+        "zahlungsart": "TWINT",
+        "verpflegung": "keine",
+        "parkplatz": false,
+        "gesamtpreis": 467.1,
+        "status": "reserviert"
+    },
+    {
+        "nummer": "B0006",
+        "vorname": "Anna",
+        "nachname": "Müller",
+        "gast_name": "Anna Müller",
+        "erwachsene": 2,
+        "kinder": 0,
+        "personen": 2,
+        "naechte": 3,
+        "check_in": "28.12.2026",
+        "check_out": "31.12.2026",
+        "zimmer": [
+            400
+        ],
+        "zahlungsart": "TWINT",
+        "verpflegung": "keine",
+        "parkplatz": false,
+        "gesamtpreis": 685.08,
+        "status": "reserviert"
+    },
+    {
+        "nummer": "B0007",
+        "vorname": "Lisa",
+        "nachname": "Weber",
+        "gast_name": "Lisa Weber",
+        "erwachsene": 2,
+        "kinder": 0,
+        "personen": 2,
+        "naechte": 1,
+        "check_in": "29.12.2026",
+        "check_out": "30.12.2026",
+        "zimmer": [
+            401
+        ],
+        "zahlungsart": "TWINT",
+        "verpflegung": "keine",
+        "parkplatz": false,
+        "gesamtpreis": 228.36,
+        "status": "reserviert"
+    },
+    {
+        "nummer": "B0008",
+        "vorname": "Julian",
+        "nachname": "Weber",
+        "gast_name": "Julian Weber",
+        "erwachsene": 2,
+        "kinder": 0,
+        "personen": 2,
+        "naechte": 3,
+        "check_in": "05.01.2027",
+        "check_out": "08.01.2027",
+        "zimmer": [
+            200
+        ],
+        "zahlungsart": "TWINT",
+        "verpflegung": "halbpension",
+        "parkplatz": true,
+        "gesamtpreis": 742.75,
+        "status": "reserviert"
+    },
+    {
+        "nummer": "B0009",
+        "vorname": "Thomas",
+        "nachname": "Fischer",
+        "gast_name": "Thomas Fischer",
+        "erwachsene": 4,
+        "kinder": 0,
+        "personen": 4,
+        "naechte": 2,
+        "check_in": "10.01.2027",
+        "check_out": "12.01.2027",
+        "zimmer": [
+            200,
+            201
+        ],
+        "zahlungsart": "karte",
+        "verpflegung": "keine",
+        "parkplatz": false,
+        "gesamtpreis": 622.8,
+        "status": "reserviert"
+    },
+    {
+        "nummer": "B0010",
+        "vorname": "Michael",
+        "nachname": "Berger",
+        "gast_name": "Michael Berger",
+        "erwachsene": 1,
+        "kinder": 0,
+        "personen": 1,
+        "naechte": 2,
+        "check_in": "07.12.2026",
+        "check_out": "09.12.2026",
+        "zimmer": [
+            100
+        ],
+        "zahlungsart": "karte",
+        "verpflegung": "keine",
+        "parkplatz": false,
+        "gesamtpreis": 207.6,
+        "status": "reserviert"
+    },
+    {
+        "nummer": "B0011",
+        "vorname": "Sara",
+        "nachname": "Müller",
+        "gast_name": "Sara Müller",
+        "erwachsene": 2,
+        "kinder": 0,
+        "personen": 2,
+        "naechte": 1,
+        "check_in": "07.12.2026",
+        "check_out": "08.12.2026",
+        "zimmer": [
+            200
+        ],
+        "zahlungsart": "TWINT",
+        "verpflegung": "halbpension",
+        "parkplatz": true,
+        "gesamtpreis": 247.58,
+        "status": "reserviert"
+    },
+    {
+        "nummer": "B0012",
+        "vorname": "Daniel",
+        "nachname": "Schneider",
+        "gast_name": "Daniel Schneider",
+        "erwachsene": 2,
+        "kinder": 2,
+        "personen": 4,
+        "naechte": 3,
+        "check_in": "08.12.2026",
+        "check_out": "11.12.2026",
+        "zimmer": [
+            400
+        ],
+        "zahlungsart": "karte",
+        "verpflegung": "vollpension",
+        "parkplatz": true,
+        "gesamtpreis": 1512.05,
+        "status": "reserviert"
+    },
+    {
+        "nummer": "B0013",
+        "vorname": "Laura",
+        "nachname": "Keller",
+        "gast_name": "Laura Keller",
+        "erwachsene": 6,
+        "kinder": 0,
+        "personen": 6,
+        "naechte": 3,
+        "check_in": "07.12.2026",
+        "check_out": "10.12.2026",
+        "zimmer": [
+            300,
+            301,
+            302
+        ],
+        "zahlungsart": "karte",
+        "verpflegung": "keine",
+        "parkplatz": false,
+        "gesamtpreis": 1401.3,
+        "status": "reserviert"
+    },
+    {
+        "nummer": "B0014",
+        "vorname": "Emma",
+        "nachname": "Fischer",
+        "gast_name": "Emma Fischer",
+        "erwachsene": 1,
+        "kinder": 0,
+        "personen": 1,
+        "naechte": 2,
+        "check_in": "07.12.2026",
+        "check_out": "09.12.2026",
+        "zimmer": [
+            201
+        ],
+        "zahlungsart": "TWINT",
+        "verpflegung": "keine",
+        "parkplatz": false,
+        "gesamtpreis": 311.4,
+        "status": "reserviert"
+    },
+    {
+        "nummer": "B0015",
+        "vorname": "Lukas",
+        "nachname": "schürrer",
+        "gast_name": "Lukas schürrer",
+        "erwachsene": 1,
+        "kinder": 0,
+        "personen": 1,
+        "naechte": 2,
+        "check_in": "08.12.2026",
+        "check_out": "10.12.2026",
+        "zimmer": [
+            101
+        ],
+        "zahlungsart": "bar",
+        "verpflegung": "keine",
+        "parkplatz": false,
+        "gesamtpreis": 207.6,
+        "status": "reserviert"
+    }
+]

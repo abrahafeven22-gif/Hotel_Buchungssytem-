@@ -36,6 +36,7 @@ def buchungen_speichern(buchungen):
                 f"Zimmer: {', '.join(map(str, buchung['zimmer']))}\n"
                 f"Zahlungsart: {buchung['zahlungsart']}\n"
                 f"Verpflegung: {buchung['verpflegung']}\n"
+                f"Parkplatz: {'Ja' if buchung.get('parkplatz', False) else 'Nein'}\n"
                 f"Gesamtpreis: CHF {buchung['gesamtpreis']:.2f}\n"
                 f"Status: {buchung['status']}\n"
                 f"------------------------------\n"
