@@ -2,7 +2,7 @@ from datetime import datetime
 from zimmer import zimmer, zimmer_ist_frei
 from speicherung import buchung_speichern, buchungen_laden, buchungen_speichern
 from buchung_aendern import personen_aendern, zusatzleistungen_aendern
-
+from prettytable import PrettyTable
 def calculate_number_nights():
     while True:
         try:
@@ -40,8 +40,7 @@ def zahlungsart_waehlen():
         print("2. Karte")
         print("3. TWINT")
 
-        auswahl = input("Bitte wählen Sie 1, 2 oder 3: ")
-
+        auswahl = input("Bitte wählen Sie 1, 2 oder 3: ").strip()
         if auswahl == "1":
             return "bar"
         elif auswahl == "2":
@@ -52,7 +51,7 @@ def zahlungsart_waehlen():
             print("Ungültige Auswahl. Bitte erneut versuchen.")    
 
 def enter_booking():
-    print("willkommen bei der Hotelbuchung!")
+
     gebuchte_zimmer = []
     weiteres_zimmer_buchen = True
    
@@ -73,51 +72,52 @@ def enter_booking():
     print("Der Gast heisst:", gast_name)
 
 
-    print("Der Gast heisst:", gast_name)
+    
     anzahl_erwachsene = eingabe_personen("Wie viele Erwachsene übernachten?", 1)
-    anzahl_kinder = eingabe_personen("Wiv viele Kinder übernachten?", 0)
+    anzahl_kinder = eingabe_personen("Wie viele Kinder übernachten?", 0)
     anzahl_personen = anzahl_erwachsene + anzahl_kinder 
     print("Gesamtanzahl der Gäste:", anzahl_personen)
 
     
 
-    while True:
-        anzahl_naechte, check_in, check_out = calculate_number_nights()
-        print("Anzahl Übernachtungen:", anzahl_naechte, "Nächte")
-        if anzahl_naechte > 0:
-            print("Das Buchungsdatum ist gültig!")
-            break
-        else:
-            print("Fehler: Das Check-out-Datum muss nach dem Check-in-Datum liegen")
-        
-    anzahl_einzelzimmer = 0
-    anzahl_doppelzimmer = 0
-    anzahl_familienzimmer = 0 
-
+    anzahl_naechte, check_in, check_out = calculate_number_nights()
+    print("Anzahl Übernachtungen:", anzahl_naechte, "Nächte")
+    print("Das Buchungsdatum ist gültig!")
     
-    print("Welche Zimmerarten stehen zur Verfügung?")
-    print("1. Einzelzimmer (1 Person)")
-    print("2. Doppelzimmer mit Doppelbett (2 Personen)")
-    print("3. Doppelzimmer mit 2 Einzelbetten (2 Personen)")
-    print("4. Familienzimmer (4 Personen)")
-
 
     
     
+    
+    freie_kapazitaet = 0
+
+    for nummer, daten in zimmer.items():
+        if zimmer_ist_frei(nummer, check_in, check_out):
+            freie_kapazitaet += daten["max_personen"]
+
+    if anzahl_personen > freie_kapazitaet:
+        print("Fehler: Nicht genügend freie Schlafplätze verfügbar.")
+        print("Verfügbare Schlafplätze:", freie_kapazitaet)
+        print("Die Buchung wurde abgebrochen.")
+        return
    
     verbleibende_personen = anzahl_personen 
     while weiteres_zimmer_buchen:
         while True:
          print("Gebuchte Zimmer:", gebuchte_zimmer)
-         print("1. Einzelzimmer")
-         print("2. Doppelzimmer mit Doppelbett")
-         print("3. Doppelzimmer mit 2 Einzelbetten")
-         print("4. Familienzimmer")
+         print("1. Einzelzimmer (1 Person)")
+         print("2. Doppelzimmer mit Doppelbett (2 Personen)")
+         print("3. Doppelzimmer mit 2 Einzelbetten (2 Personen)")
+         print("4. Familienzimmer (4 Personen)")
+         print("0. Buchung abbrechen")
 
          
-         zimmerartauswahl = input("Wählen Sie 1, 2, 3 oder 4: ")
+         zimmerartauswahl = input("Bitte wählen Sie 0 bis 4: ").strip()
 
-         if zimmerartauswahl == '1':
+         if zimmerartauswahl == '0':
+                print("Die Buchung wurde abgebrochen.")
+                return
+
+         elif zimmerartauswahl == '1':
             zimmerart = 'Einzelzimmer'
             betten = '1 Einzelbett'
             break
@@ -137,8 +137,8 @@ def enter_booking():
             betten = '1 Doppelbett + 2 Einzelbetten'
             break
 
-        else:
-            print("Bitte geben Sie eine Zahl zwischen 1-4 ein")
+         else:
+            print("Bitte geben Sie eine Zahl zwischen 0 und 4 ein.")
 
         
         anzahl_zimmer = eingabe_personen("Wie viele Zimmer dieser Art möchte der Kunde buchen? ", 1)
@@ -169,7 +169,7 @@ def enter_booking():
 
         print("Zimmer hinzufügen:", anzahl_zimmer, "x", zimmerart)
         while True:
-            weiteres_zimmer_input = input('Wollen Sie ein weiteres Zimmer buchen (J/N): ')
+            weiteres_zimmer_input = input('Wollen Sie ein weiteres Zimmer buchen (J/N): ').strip().upper()
             if weiteres_zimmer_input == 'J':
                 break
             elif weiteres_zimmer_input == 'N':
@@ -204,7 +204,6 @@ def enter_booking():
         "zahlungsart": None,
         "verpflegung": "keine",
         "parkplatz": False,
-        "wlan": False,
         "gesamtpreis": None,
         "status": "reserviert"
     }
@@ -246,11 +245,35 @@ def check_availability():
 
     if len(freie_zimmer) == 0:
         print("In diesem Zeitraum sind keine Zimmer verfügbar.")
+    
     else:
-        print("Anzahl verfügbarer Zimmer:", len(freie_zimmer))
+        print("\n========== ZIMMERVERFÜGBARKEIT ==========")
+        print("Aufenthalt:", check_in, "-", check_out)
+        print("Übernachtungen:", anzahl_naechte)
+        print("Verfügbare Zimmer:", len(freie_zimmer))
 
-        for nummer in freie_zimmer:
-            print(f"Zimmer {nummer}: {zimmer[nummer]['zimmerart']} - {zimmer[nummer]['betten']}")
+        for kategorie in ["Einzelzimmer", "Doppelzimmer", "Familienzimmer"]:
+            tabelle = PrettyTable()
+            tabelle.field_names = [
+                "Zimmer",
+                "Betten",
+                "Personen",
+                "CHF/Nacht"
+            ]
+
+            for nummer in freie_zimmer:
+                if zimmer[nummer]["zimmerart"] == kategorie:
+                    tabelle.add_row([
+                        nummer,
+                        zimmer[nummer]["betten"],
+                        zimmer[nummer]["max_personen"],
+                        f"{zimmer[nummer]['preis']:.2f}"
+                    ])
+
+            if len(tabelle.rows) > 0:
+                print("\n" + kategorie.upper())
+                print(tabelle)
+
 
 
 
@@ -277,18 +300,28 @@ def calculate_booking_cost(gebuchte_zimmer, anzahl_naechte, zusatzkosten=0):
         zimmerkosten += zimmer[nummer]["preis"] * anzahl_naechte
 
     nettobetrag = zimmerkosten + zusatzkosten
-    mwst_zimmer = zimmerkosten * 0.038
-    mwst_zusatz = zusatzkosten * 0.081
-    mwst = mwst_zimmer + mwst_zusatz
+    mwst_zimmer = round(zimmerkosten * 0.038, 2)
+    mwst_zusatz = round(zusatzkosten * 0.081, 2)
+    mwst = round(mwst_zimmer + mwst_zusatz, 2)
     gesamtpreis = round(nettobetrag + mwst, 2)
 
     print("\n--- Preisübersicht ---")
-    print(f"Zimmerkosten: CHF {zimmerkosten:.2f}")
-    print(f"Zusatzkosten: CHF {zusatzkosten:.2f}")
-    print(f"MWST Zimmer (3.8%): CHF {mwst_zimmer:.2f}")
-    print(f"MWST Zusatzleistungen (8.1%): CHF {mwst_zusatz:.2f}")
-    print(f"MWST Total: CHF {mwst:.2f}")
-    print(f"Gesamtpreis: CHF {gesamtpreis:.2f}")
+
+    tabelle = PrettyTable()
+    tabelle.field_names = ["Position", "Betrag (CHF)"]
+
+    tabelle.add_row(["Zimmerkosten", f"{zimmerkosten:.2f}"])
+    tabelle.add_row(["Zusatzkosten", f"{zusatzkosten:.2f}"])
+    tabelle.add_row(["Nettobetrag", f"{nettobetrag:.2f}"])
+    tabelle.add_row(["MWST Zimmer (3.8%)", f"{mwst_zimmer:.2f}"])
+    tabelle.add_row(["MWST Zusatzleistungen (8.1%)", f"{mwst_zusatz:.2f}"])
+    tabelle.add_row(["MWST Total", f"{mwst:.2f}"])
+    tabelle.add_row(["GESAMTPREIS", f"{gesamtpreis:.2f}"])
+
+    tabelle.align["Position"] = "l"
+    tabelle.align["Betrag (CHF)"] = "r"
+
+    print(tabelle)
 
     return gesamtpreis
 
@@ -345,7 +378,7 @@ def change_booking():
             print("6. Zusatzleistungen")
             print("0. Zurück")
 
-            auswahl = input("Bitte wählen Sie 0 bis 6: ")
+            auswahl = input("Bitte wählen Sie 0 bis 6: ").strip()
 
             if auswahl == "1":
                 vorname = input("Neuer Vorname: ").strip()
@@ -409,14 +442,40 @@ def change_booking():
 
                 print("\n--- Verfügbare Zimmer ---")
 
-                for nummer in freie_zimmer:
-                    print(f"Zimmer {nummer}: {zimmer[nummer]['zimmerart']} - {zimmer[nummer]['betten']}")
+                tabelle = PrettyTable()
+                tabelle.field_names = [
+                    "Zimmernummer",
+                    "Zimmerart",
+                    "Betten",
+                    "Max. Personen",
+                    "CHF/Nacht"
+                ]
 
+                for nummer in freie_zimmer:
+                    tabelle.add_row([
+                        nummer,
+                        zimmer[nummer]["zimmerart"],
+                        zimmer[nummer]["betten"],
+                        zimmer[nummer]["max_personen"],
+                        f"{zimmer[nummer]['preis']:.2f}"
+                    ])
+
+                print(tabelle)
+
+                freie_kapazitaet = 0
+
+                for nummer in freie_zimmer:
+                    freie_kapazitaet += zimmer[nummer]["max_personen"]
+
+                if freie_kapazitaet < buchung["personen"]:
+                    print("Fehler: Nicht genügend freie Schlafplätze verfügbar.")
+                    print("Die Zimmeränderung wurde abgebrochen.")
+                    return
                 neue_zimmer = []
                 kapazitaet = 0
 
                 while kapazitaet < buchung["personen"]:
-                    nummer = eingabe_personen("Neue Zimmernummer eingeben: ", 0)
+                    nummer = eingabe_personen("Neue Zimmernummer eingeben (0 = Abbrechen): ", 0)
 
                     if nummer == 0:
                         print("Zimmeränderung abgebrochen.")
@@ -500,16 +559,24 @@ def search_booking():
             gefunden = True
 
             print("\n--- Buchung gefunden ---")
-            print("Buchungsnummer:", buchung["nummer"])
-            print("Gast:", buchung["gast_name"])
-            print("Personen:", buchung["personen"])
-            print("Zimmer:", ", ".join(map(str, buchung["zimmer"])))
-            print("Check-in:", buchung["check_in"])
-            print("Check-out:", buchung["check_out"])
-            print("Übernachtungen:", buchung["naechte"])
-            print("Zahlungsart:", (buchung["zahlungsart"] or "Nicht angegeben").capitalize() if buchung["zahlungsart"] != "TWINT" else "TWINT")
-            print(f"Gesamtpreis: CHF {buchung['gesamtpreis']:.2f}")
-            print("Status:", buchung["status"])
+
+            tabelle = PrettyTable()
+            tabelle.field_names = ["Information", "Buchungsdaten"]
+
+            tabelle.add_row(["Buchungsnummer", buchung["nummer"]])
+            tabelle.add_row(["Gast", buchung["gast_name"]])
+            tabelle.add_row(["Personen", buchung["personen"]])
+            tabelle.add_row(["Zimmer", ", ".join(map(str, buchung["zimmer"]))])
+            tabelle.add_row(["Check-in", buchung["check_in"]])
+            tabelle.add_row(["Check-out", buchung["check_out"]])
+            tabelle.add_row(["Übernachtungen", buchung["naechte"]])
+            tabelle.add_row(["Zahlungsart", buchung["zahlungsart"] or "Nicht angegeben"])
+            tabelle.add_row(["Gesamtpreis", f"CHF {buchung['gesamtpreis']:.2f}"])
+            tabelle.add_row(["Status", buchung["status"].capitalize()])
+
+            tabelle.align = "l"
+
+            print(tabelle)
 
     if not gefunden:
         print("Keine passende Buchung gefunden.")

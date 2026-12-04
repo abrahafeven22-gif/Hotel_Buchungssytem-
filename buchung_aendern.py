@@ -31,5 +31,4 @@ def zusatzleistungen_aendern(buchung):
     auswahl = zusatzleistungen_waehlen(buchung["personen"], buchung["naechte"])
     buchung["verpflegung"] = auswahl["verpflegung"]
     buchung["parkplatz"] = auswahl["parkplatz"]
-    buchung["wlan"] = auswahl["wlan"]
     print("Die Zusatzleistungen wurden geändert.")

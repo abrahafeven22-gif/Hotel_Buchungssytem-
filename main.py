@@ -4,7 +4,12 @@ from checkin import checkin_checkout
 
 
 def main():
+    print("==========================================")
+    print("Herzlich willkommen zum Hotelbuchungssystem!")
+    print("==========================================")
+
     while True:
+        print("\n========== HAUPTMENÜ ==========")
         print("1. Buchung erfassen")
         print("2. Zimmerverfügbarkeit prüfen")
         print("3. Gesamtpreis berechnen")
@@ -14,7 +19,7 @@ def main():
         print("7. Check-in / Check-out")
         print("8. Buchungen suchen")
         print("0. Programm beenden")
-        auswahl = input("Bitte wähle eine Zahl von 0 bis 8: ")
+        auswahl = input("Bitte wählen Sie eine Zahl von 0 bis 8: ").strip()
         if auswahl == "1":
             print("Du hast Buchung erfassen ausgewählt.")
             enter_booking()
