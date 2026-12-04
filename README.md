@@ -16,6 +16,15 @@ Buchungswert), was zu unserem Studium der Wirtschaftsinformatik passt.
 Das Programm läuft in der Konsole und wird von der Rezeption und der
 Hotelleitung benutzt.
 
+**Projektziele**
+
+- Buchungen digital erfassen, ändern und wiederfinden
+- Doppelbuchungen und Rechenfehler beim Preis verhindern
+- Falsche Eingaben abfangen, ohne dass das Programm abstürzt
+- Daten dauerhaft speichern
+- Der Hotelleitung Zahlen zur Auslastung liefern
+- Die Python-Grundlagen aus dem Kurs praktisch anwenden
+
 ## 2. User Stories
 
 - **US-01 Buchung erfassen:** Gast, Personen, Daten, Zimmer und Zahlungsart
