@@ -204,6 +204,7 @@ def enter_booking():
         "zahlungsart": None,
         "verpflegung": "keine",
         "parkplatz": False,
+        "haustier": False,
         "gesamtpreis": None,
         "status": "reserviert"
     }
@@ -284,7 +285,8 @@ def calculate_additional_costs(buchung):
 
     if buchung["parkplatz"]:
         zusatzkosten += 15 * anzahl_naechte
-
+    if buchung.get("haustier", False):
+        zusatzkosten += 20 * anzahl_naechte
     if buchung["verpflegung"].lower() == "halbpension":
         zusatzkosten += 35 * anzahl_personen * anzahl_naechte
 

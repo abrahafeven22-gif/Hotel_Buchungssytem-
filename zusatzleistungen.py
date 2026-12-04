@@ -1,27 +1,31 @@
 PREISE_VERPFLEGUNG = {"keine": 0.00, "halbpension": 35.00, "vollpension": 60.00}
 PARKPLATZ_PRO_NACHT = 15.00
+HAUSTIER_PRO_NACHT = 20.00
 
-
-def zusatzkosten_berechnen(verpflegung, parkplatz, gaeste, naechte):
+def zusatzkosten_berechnen(verpflegung, parkplatz, gaeste, naechte, haustier=False):
     kosten_verpflegung = PREISE_VERPFLEGUNG[verpflegung] * gaeste * naechte
     kosten_parkplatz = 0.00
+    kosten_haustier = 0.00
 
     if parkplatz:
         kosten_parkplatz = PARKPLATZ_PRO_NACHT * naechte
 
-    total = kosten_verpflegung + kosten_parkplatz
+    if haustier:
+        kosten_haustier = HAUSTIER_PRO_NACHT * naechte
+
+    total = kosten_verpflegung + kosten_parkplatz + kosten_haustier
 
     return {
         "verpflegung": kosten_verpflegung,
         "parkplatz": kosten_parkplatz,
+        "haustier": kosten_haustier,
         "total": total
     }
-
-
 def zusatzkosten_anzeigen(kosten):
     print("Kosten Zusatzleistungen (netto):")
     print(f"  Verpflegung: CHF {kosten['verpflegung']:.2f}")
     print(f"  Parkplatz: CHF {kosten['parkplatz']:.2f}")
+    print(f"  Haustier: CHF {kosten['haustier']:.2f}")
     print(f"  Total: CHF {kosten['total']:.2f}")
 
 def verpflegung_waehlen():
@@ -54,14 +58,16 @@ def zusatzleistungen_waehlen(gaeste, naechte):
     while True:
         verpflegung = verpflegung_waehlen()
         parkplatz = ja_nein_fragen("Parkplatz gewünscht? (CHF 15.00 pro Nacht)")
+        haustier = ja_nein_fragen("Haustier dabei? (CHF 20.00 pro Nacht, max. 1 pro Zimmer)")
 
-        kosten = zusatzkosten_berechnen(verpflegung, parkplatz, gaeste, naechte)
+        kosten = zusatzkosten_berechnen(verpflegung, parkplatz, gaeste, naechte, haustier)
         zusatzkosten_anzeigen(kosten)
 
         if ja_nein_fragen("Zusatzleistungen bestätigen?"):
             return {
                 "verpflegung": verpflegung,
                 "parkplatz": parkplatz,
+                "haustier": haustier,
                 "zusatzkosten": kosten["total"]
             }
 
@@ -72,4 +78,4 @@ if __name__ == "__main__":
     print(auswahl)
    
 
-# US-05: Zusatzleistungen und Verpflegung
+
